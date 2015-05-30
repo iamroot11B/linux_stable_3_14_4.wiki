@@ -18,7 +18,8 @@
 
 
 ##prepare_page_table()
-페이지테이블을 준비하는 단계
+ - 사용자 영역(0x0000_0000 ~ (0xC000_0000 - 0x100_0000)), module area(0xBF00_0000), memblock.memory[0]를 제외한 vmalloc 시작직전(vmalloc 더미 포함) 영역 초기화 및 캐쉬 클린   
+> - 코드분석   
 >```c    
 static inline void prepare_page_table(void)
 {
@@ -33,8 +34,8 @@ static inline void prepare_page_table(void)
         for ( ; addr < PAGE_OFFSET; addr += PMD_SIZE)
                 pmd_clear(pmd_off_k(addr));
 ```
-> 0 ~ MODULES_VADDR(0xC000_0000 - 0x100_0000)만큼 pmd table Clear을 초기화 한 뒤, mmu dcache Clear(clean_pmd_entry함수)를 수행해 준다. 여기서 pgd_t 엔트리가 엔트리(1MB) 배열 2개이므로 2MB 단위(PMD_SIZE)로 증가한다.   
-> CONFIG_XIP_KERNEL설정일 경우 MODULE_VADDR영역에 XIP Kernel이 맵핑되어 해당 영역의 초기화를 건너뛴다. 해당 설정이 되어있지 않으므로 우리는 PAGE_OFFSET(0xC000_0000)까지 초기화를 수행한다.   
+> - 0 ~ MODULES_VADDR(0xC000_0000 - 0x100_0000)만큼 pmd table Clear을 초기화 한 뒤, mmu dcache Clear(clean_pmd_entry함수)를 수행해 준다. 여기서 pgd_t 엔트리가 엔트리(1MB) 배열 2개이므로 2MB 단위(PMD_SIZE)로 증가한다.   
+> - CONFIG_XIP_KERNEL설정일 경우 MODULE_VADDR영역에 XIP Kernel이 맵핑되어 해당 영역의 초기화를 건너뛴다. 해당 설정이 되어있지 않으므로 우리는 PAGE_OFFSET(0xC000_0000)까지 초기화를 수행한다.   
 >>```c
 #define pmd_clear(pmdp)         \
    do {                \
@@ -43,7 +44,7 @@ static inline void prepare_page_table(void)
         clean_pmd_entry(pmdp);  \
     } while (0) 
 ```
->>pmd의 경우 원래대로라면 1MB의 크기가 정상이다. 하지만 리눅스의 경우 리눅스 페이지 테이블과 하드웨어용 페이지 테이블로 나누어 page flag를 관리하게 된다. 이러한 이유로 pmd의 크기가 1MB가 아닌 2MB로 설정되어 있어 pmd_clear가 위와 같이 수행된다.
+>> - pmd의 경우 원래대로라면 1MB의 크기가 정상이다. 하지만 리눅스의 경우 리눅스 페이지 테이블과 하드웨어용 페이지 테이블로 나누어 page flag를 관리하게 된다. 이러한 이유로 pmd의 크기가 1MB가 아닌 2MB로 설정되어 있어 pmd_clear가 위와 같이 수행된다.   
 >>>```c
 static inline void clean_pmd_entry(void *pmd)
 {   
@@ -58,7 +59,7 @@ static inline void clean_pmd_entry(void *pmd)
     tlb_l2_op(TLB_L2CLEAN_FR, "c15, c9, 1  @ L2 flush_pmd", pmd);
 }
 >>>```
->>> 가상 주소인 pmd에 해당하는 MMU의 D-Cache 라인을 클린(clean)시킨다. tlb_l2_op의 경우 L2 캐쉬가 있을 경우에만 실행되므로, 실행되지 않는다.    
+>>> - 가상 주소인 pmd에 해당하는 MMU의 D-Cache 라인을 클린(clean)시킨다. tlb_l2_op의 경우 L2 캐쉬가 있을 경우에만 실행되므로, 실행되지 않는다.    
 >   
 >```c
         /*
