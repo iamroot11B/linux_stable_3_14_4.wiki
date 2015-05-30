@@ -4,5 +4,5 @@
 [2015년 05월 23일 후기](https://github.com/iamroot11B/linux_stable_3_14_4/wiki/15.05.23-study-%ED%9B%84%EA%B8%B0)  
 
 # 정리 #
-*[Start Kernel](https://github.com/iamroot11B/linux_stable_3_14_4/wiki/start_kernel-%ED%9D%90%EB%A6%84)  
-**[paging_init](https://github.com/iamroot11B/linux_stable_3_14_4/wiki/-paging_init-%EC%A0%95%EB%A6%AC)   
+>[Start Kernel](https://github.com/iamroot11B/linux_stable_3_14_4/wiki/start_kernel-%ED%9D%90%EB%A6%84)  
+>>[paging_init](https://github.com/iamroot11B/linux_stable_3_14_4/wiki/-paging_init-%EC%A0%95%EB%A6%AC)   
