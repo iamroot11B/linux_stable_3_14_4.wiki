@@ -1,5 +1,6 @@
 # paging_init 정리
--목차   
+목차
+---
 * [build_mem_type_table]()  
 * [prepare_page_table]()   
 * [map_lowmem]()   
@@ -8,37 +9,64 @@
 * [tcm_init]()   
 * [bootmem_init]()   
 * [__flush_dcache_page]()    
---- 
+ 
 정리
+---
 ##build_mem_type_table()  
 
  mem_types 배열 초기화. arm 버전과, 메모리 타입에 따라 mem_types의 캐시 정책 설정. 메모리 타입에 따라서 섹션(Section 또는 L1 또는 PMD), 테이블 엔트리 (L2 또는 PTE), 도메인(domain) 에 대한 보호 설정을 해줌  
 
 
 ##prepare_page_table()
-```c    
-static inline void prepare_page_table(void)
-{
-        unsigned long addr;
-        phys_addr_t end;
-
-        /*
-         * Clear out all the mappings below the kernel image.
-         */
-        /*!
-         * 0 ~ (0xC0000000 - 0x1000000)만큼 pmd table Clear, mmu dcache Clear
-         * pgd_t 엔트리가 엔트리(1MB) 배열 2개이므로 2MB 단위(PMD_SIZE)로 증가 
-         */
-        for (addr = 0; addr < MODULES_VADDR; addr += PMD_SIZE)
-                pmd_clear(pmd_off_k(addr));
-
+페이지테이블을 준비하는 단계
+>```c    
+>static inline void prepare_page_table(void)
+>{
+>        unsigned long addr;
+>        phys_addr_t end;
+>
+>        for (addr = 0; addr < MODULES_VADDR; addr += PMD_SIZE)
+>                pmd_clear(pmd_off_k(addr));
+>```
+>0 ~ (0xC000_0000 - 0x100_0000)만큼 pmd table Clear, mmu dcache Clear
+>pgd_t 엔트리가 엔트리(1MB) 배열 2개이므로 2MB 단위(PMD_SIZE)로 증가   
+>>```c
+#define pmd_clear(pmdp)         \
+   do {                \
+        pmdp[0] = __pmd(0); \
+        pmdp[1] = __pmd(0); \
+        clean_pmd_entry(pmdp);  \
+    } while (0) 
+```
+>>
+>>>```c
+static inline void clean_pmd_entry(void *pmd)
+{   
+    const unsigned int __tlb_flag = __cpu_tlb_flags;
+>>>    
+    /*!
+     * if (tlb_flag(TLB_DCLEAN))
+     *   asm("mcr p15 , 0, %0 , c7, c10 , 1 @ flush_pmd" "r" (pmd) "cc");
+     *
+     * if (tlb_flag(TLB_L2CLEAN_FR))
+     *   asm("mcr p15 , 1, %0, c15 , c9, 1 @ L2 flush_pmd" "r" (pmd) "cc");
+     *
+     * 가상 주소인 pmd에 해당하는 MMU의 D-Cache 라인을 클린(clean)시킨다.
+     * tlb_l2_op 실행안함(L2 캐쉬가 있을 경우에만 실행)
+     */
+    tlb_op(TLB_DCLEAN, "c7, c10, 1  @ flush_pmd", pmd);
+    tlb_l2_op(TLB_L2CLEAN_FR, "c15, c9, 1  @ L2 flush_pmd", pmd);
+}
+```
+>
+>```c
 #ifdef CONFIG_XIP_KERNEL
         /* The XIP kernel is mapped in the module area -- skip over it */
         addr = ((unsigned long)_etext + PMD_SIZE - 1) & PMD_MASK;
 #endif
         for ( ; addr < PAGE_OFFSET; addr += PMD_SIZE)
                 pmd_clear(pmd_off_k(addr));
-
+>
         /*
          * Find the end of the first block of lowmem.
          */
