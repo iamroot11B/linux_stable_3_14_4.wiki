@@ -5,4 +5,5 @@
 
 # 정리 #
 >[Start Kernel](https://github.com/iamroot11B/linux_stable_3_14_4/wiki/start_kernel-%ED%9D%90%EB%A6%84)  
->>[paging_init](https://github.com/iamroot11B/linux_stable_3_14_4/wiki/-paging_init-%EC%A0%95%EB%A6%AC)   
+>>[arch_setup]()   
+>>>[paging_init](https://github.com/iamroot11B/linux_stable_3_14_4/wiki/-paging_init-%EC%A0%95%EB%A6%AC)   
