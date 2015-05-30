@@ -9,4 +9,4 @@
 >[kernel/head.S](https://github.com/iamroot11B/linux_stable_3_14_4/wiki/kernel-head.S#kernelheads)   
 >[Start Kernel](https://github.com/iamroot11B/linux_stable_3_14_4/wiki/start_kernel-%ED%9D%90%EB%A6%84)  
 >>[arch_setup]()   
->>>[paging_init](https://github.com/iamroot11B/linux_stable_3_14_4/wiki/-paging_init-%EC%A0%95%EB%A6%AC)   
+>>>[paging_init](https://github.com/iamroot11B/linux_stable_3_14_4/wiki/paging_init-%EC%A0%95%EB%A6%AC)   
