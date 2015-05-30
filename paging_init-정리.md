@@ -1,8 +1,8 @@
 # paging_init 정리
 목차
 ---
-* [build_mem_type_table]()  
-* [prepare_page_table]()   
+* [build_mem_type_table](https://github.com/iamroot11B/linux_stable_3_14_4/wiki/paging_init-%EC%A0%95%EB%A6%AC#build_mem_type_table)  
+* [prepare_page_table](https://github.com/iamroot11B/linux_stable_3_14_4/wiki/paging_init-%EC%A0%95%EB%A6%AC#prepare_page_table)   
 * [map_lowmem]()   
 * [dma_contiguous_remap]()   
 * [kmap_init]()   
