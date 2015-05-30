@@ -60,26 +60,17 @@ static inline void clean_pmd_entry(void *pmd)
 ```
 >>> 가상 주소인 pmd에 해당하는 MMU의 D-Cache 라인을 클린(clean)시킨다. tlb_l2_op의 경우 L2 캐쉬가 있을 경우에만 실행되므로, 실행되지 않는다.
 >```c
-        
         /*
          * Find the end of the first block of lowmem.
          */
         end = memblock.memory.regions[0].base + memblock.memory.regions[0].size;
-        /*! 
-         * arm_lowmem_limit = high_memory 시작주소 - 1
-         * high_memory = high_memory 시작주소
-         */
         if (end >= arm_lowmem_limit)
                 end = arm_lowmem_limit;
         /*
          * Clear out all the kernel space mappings, except for the first
          * memory bank, up to the vmalloc region.
          */
-        /*!
-         * VMALLOC 더미(highmem 시작부터 +8Mb까지) 지움
-         */
-        for (addr = __phys_to_virt(end);
-             addr < VMALLOC_START; addr += PMD_SIZE)
+        for (addr = __phys_to_virt(end); addr < VMALLOC_START; addr += PMD_SIZE)
                 pmd_clear(pmd_off_k(addr));
         /*! ARM11B 20150124 start
          * 현 시점에 Dcache and Icache 및 TLB는 ON 되어있는 상태임. 
@@ -87,6 +78,8 @@ static inline void clean_pmd_entry(void *pmd)
          */
 }
 ```
+> memblock.memory의 첫번째 블럭을 제외하고 vmalloc 시작부분까지 clear해 줍니다. 여기서 첫번째 블럭의 끝이 zone_nomal의 끝(highmem 시작)을 넘는다면 highmem시작부터 지워주도록 end값을 조절해 줍니다. vmalloc 시작점과 lowmem의 끝 사이에는 완충공간(vmalloc 더미=8Mb)이 있는데, 이 영역까지 초기화를 진행해 줍니다.   
+
 ##map_lowmem()  
 
 ##dma_contiguous_remap()  
