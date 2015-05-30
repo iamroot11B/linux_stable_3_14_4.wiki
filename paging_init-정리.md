@@ -4,11 +4,11 @@
 * [build_mem_type_table](https://github.com/iamroot11B/linux_stable_3_14_4/wiki/paging_init-%EC%A0%95%EB%A6%AC#build_mem_type_table)  
 * [prepare_page_table](https://github.com/iamroot11B/linux_stable_3_14_4/wiki/paging_init-%EC%A0%95%EB%A6%AC#prepare_page_table)   
 * [map_lowmem](https://github.com/iamroot11B/linux_stable_3_14_4/wiki/paging_init-%EC%A0%95%EB%A6%AC#map_lowmem)   
-* [dma_contiguous_remap]()   
-* [kmap_init]()   
-* [tcm_init]()   
-* [bootmem_init]()   
-* [__flush_dcache_page]()    
+* [dma_contiguous_remap](https://github.com/iamroot11B/linux_stable_3_14_4/wiki/paging_init-%EC%A0%95%EB%A6%AC#dma_contiguous_remap)   
+* [kmap_init](https://github.com/iamroot11B/linux_stable_3_14_4/wiki/paging_init-%EC%A0%95%EB%A6%AC#kmap_init)   
+* [tcm_init](https://github.com/iamroot11B/linux_stable_3_14_4/wiki/paging_init-%EC%A0%95%EB%A6%AC#tcm_init)   
+* [bootmem_init](https://github.com/iamroot11B/linux_stable_3_14_4/wiki/paging_init-%EC%A0%95%EB%A6%AC#bootmem_init)   
+* [__flush_dcache_page](https://github.com/iamroot11B/linux_stable_3_14_4/wiki/paging_init-%EC%A0%95%EB%A6%AC#__flush_dcache_pagenull-empty_zero_page)    
  
 정리
 ---
