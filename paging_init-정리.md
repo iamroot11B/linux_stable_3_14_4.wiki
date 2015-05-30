@@ -58,7 +58,7 @@ static inline void clean_pmd_entry(void *pmd)
     tlb_l2_op(TLB_L2CLEAN_FR, "c15, c9, 1  @ L2 flush_pmd", pmd);
 }
 ```
->>> 가상 주소인 pmd에 해당하는 MMU의 D-Cache 라인을 클린(clean)시킨다. tlb_l2_op의 경우 L2 캐쉬가 있을 경우에만 실행되므로, 실행되지 않는다.
+>>> 가상 주소인 pmd에 해당하는 MMU의 D-Cache 라인을 클린(clean)시킨다. tlb_l2_op의 경우 L2 캐쉬가 있을 경우에만 실행되므로, 실행되지 않는다.   
 >```c
         /*
          * Find the end of the first block of lowmem.
