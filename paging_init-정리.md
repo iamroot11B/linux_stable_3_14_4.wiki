@@ -57,8 +57,9 @@ static inline void clean_pmd_entry(void *pmd)
     tlb_op(TLB_DCLEAN, "c7, c10, 1  @ flush_pmd", pmd);
     tlb_l2_op(TLB_L2CLEAN_FR, "c15, c9, 1  @ L2 flush_pmd", pmd);
 }
-```
->>> 가상 주소인 pmd에 해당하는 MMU의 D-Cache 라인을 클린(clean)시킨다. tlb_l2_op의 경우 L2 캐쉬가 있을 경우에만 실행되므로, 실행되지 않는다.   
+>>>```
+>>> 가상 주소인 pmd에 해당하는 MMU의 D-Cache 라인을 클린(clean)시킨다. tlb_l2_op의 경우 L2 캐쉬가 있을 경우에만 실행되므로, 실행되지 않는다.    
+>   
 >```c
         /*
          * Find the end of the first block of lowmem.
@@ -77,7 +78,7 @@ static inline void clean_pmd_entry(void *pmd)
          * 때문에 pmd_clear 는pgd 가 가리키는 pmd의 값을 0으로 바꿔주고 Dcache clean 
          */
 }
-```
+>```
 > memblock.memory의 첫번째 블럭을 제외하고 vmalloc 시작부분까지 clear해 줍니다. 여기서 첫번째 블럭의 끝이 zone_nomal의 끝(highmem 시작)을 넘는다면 highmem시작부터 지워주도록 end값을 조절해 줍니다. vmalloc 시작점과 lowmem의 끝 사이에는 완충공간(vmalloc 더미=8Mb)이 있는데, 이 영역까지 초기화를 진행해 줍니다.   
 
 ##map_lowmem()  
