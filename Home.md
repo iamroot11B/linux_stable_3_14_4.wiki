@@ -5,7 +5,7 @@
 
 # 정리 #
 
->[compressed/head.S](https://github.com/iamroot11B/linux_stable_3_14_4/wiki/kernel-head.S#compressedheads)   
+>[compressed/head.S](https://github.com/iamroot11B/linux_stable_3_14_4/wiki/compressed-head.S#compressedheads)   
 >[kernel/head.S](https://github.com/iamroot11B/linux_stable_3_14_4/wiki/kernel-head.S#kernelheads)   
 >[Start Kernel](https://github.com/iamroot11B/linux_stable_3_14_4/wiki/start_kernel-%ED%9D%90%EB%A6%84)  
 >>[arch_setup]()   
