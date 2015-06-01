@@ -14,4 +14,5 @@
 
 #기타 정보
 
-[코드분석용 vim plugin 설치](http://www.iamroot.org/xe/Lecture/173195):https://github.com/ygpark/vimconfig.git ~/vimconfig
+[코드분석용 vim plugin 설치](http://www.iamroot.org/xe/Lecture/173195)   
+[vim plugin git](https://github.com/ygpark/vimconfig.git)
