@@ -1,11 +1,12 @@
+#Home
 
-# 후기 #
+## 후기 #
 [2015년 05월 30일 후기](https://github.com/iamroot11B/linux_stable_3_14_4/wiki/15.05.30-study-%ED%9B%84%EA%B8%B0)  
 [2015년 05월 23일 후기](https://github.com/iamroot11B/linux_stable_3_14_4/wiki/15.05.23-study-%ED%9B%84%EA%B8%B0)  
 [2015년 04월 04일 후기](https://github.com/iamroot11B/linux_stable_3_14_4/wiki/15-04-04-%ED%9B%84%EA%B8%B0)  
 
   
-# 정리 #
+## 정리 #
 
 >[Kernel Structure](https://github.com/iamroot11B/linux_stable_3_14_4/wiki/Linux-Kernel-Structure)   
 
@@ -16,9 +17,11 @@
 >>[arch_setup]()   
 >>>[paging_init](https://github.com/iamroot11B/linux_stable_3_14_4/wiki/paging_init-%EC%A0%95%EB%A6%AC)   
 
-#기타 정보
+##기타 정보
 
 [코드분석용 vim plugin 설치](http://www.iamroot.org/xe/Lecture/173195)   
 [vim plugin git](https://github.com/ygpark/vimconfig.git)  
-[Exynos 5420 QEMU](http://insanum.com/blog/arm-kvm-fast-model.html)
+[Exynos 5420 QEMU](http://insanum.com/blog/arm-kvm-fast-model.html)   
+
+###책   
 [Linux Device Driver 책](https://lwn.net/Kernel/LDD3/)
