@@ -1,4 +1,7 @@
 #Home
+```
+linux kernel 3.14.4 version 분석중
+```
 
 ## 후기 #
 [2015년 05월 30일 후기](https://github.com/iamroot11B/linux_stable_3_14_4/wiki/15.05.30-study-%ED%9B%84%EA%B8%B0)  
