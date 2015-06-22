@@ -1,6 +1,7 @@
 #Linux Kernel Structure   
 ```
 리눅스 구조를 설명하기 위한 페이지
+Understanding Linux Kernel의 목차를 참고
 ```
 
 ##목차   
