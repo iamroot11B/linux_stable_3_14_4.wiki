@@ -22,6 +22,9 @@ linux kernel 3.14.4 version 분석중
 >>[arch_setup]()   
 >>>[paging_init](https://github.com/iamroot11B/linux_stable_3_14_4/wiki/paging_init-%EC%A0%95%EB%A6%AC)   
 
+##스터디 공부 자료
+>[dts 설명](http://blog.dasomoli.org/508)   
+
 ##기타 정보
 
 [코드분석용 vim plugin 설치](http://www.iamroot.org/xe/Lecture/173195)   
