@@ -24,7 +24,9 @@ linux kernel 3.14.4 version 분석중
 >>debug_object_early_init   
 >>boot_init_stack_canary   
 >>cgroup_init_early   
+>>```c
 >>local_irq_disabled = true;   
+>>```
 >>boot_cpu_init   
 >>page_address_init     
 >>[arch_setup]()   
