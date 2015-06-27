@@ -18,7 +18,15 @@ linux kernel 3.14.4 version 분석중
 >커널 소스 분석   
 >[compressed/head.S](https://github.com/iamroot11B/linux_stable_3_14_4/wiki/compressed-head.S#compressedheads)   
 >[kernel/head.S](https://github.com/iamroot11B/linux_stable_3_14_4/wiki/kernel-head.S#kernelheads)   
->[Start Kernel](https://github.com/iamroot11B/linux_stable_3_14_4/wiki/start_kernel-%ED%9D%90%EB%A6%84)  
+>[Start Kernel](https://github.com/iamroot11B/linux_stable_3_14_4/wiki/start_kernel-%ED%9D%90%EB%A6%84)
+>>[lockdep_init]()   
+>>smp_setup_processor_id   
+>>debug_object_early_init   
+>>boot_init_stack_canary   
+>>cgroup_init_early   
+>>local_irq_disabled = true;   
+>>boot_cpu_init   
+>>page_address_init     
 >>[arch_setup]()   
 >>>[paging_init](https://github.com/iamroot11B/linux_stable_3_14_4/wiki/paging_init-%EC%A0%95%EB%A6%AC)   
 
