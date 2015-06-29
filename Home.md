@@ -5,7 +5,7 @@ linux kernel 3.14.4 version 분석중
 ```
 
 ## 후기
-[2015년 06월 27일 후기](https://github.com/iamroot11B/linux_stable_3_14_4/wiki/15.06.27-study-%ED%9B%84%EA%B8%B0)
+[2015년 06월 27일 후기](https://github.com/iamroot11B/linux_stable_3_14_4/wiki/15.06.27-study-%ED%9B%84%EA%B8%B0)   
 [2015년 06월 13일 후기](https://github.com/iamroot11B/linux_stable_3_14_4/wiki/15.06.13-study-%ED%9B%84%EA%B8%B0)   
 [2015년 05월 30일 후기](https://github.com/iamroot11B/linux_stable_3_14_4/wiki/15.05.30-study-%ED%9B%84%EA%B8%B0)  
 [2015년 05월 23일 후기](https://github.com/iamroot11B/linux_stable_3_14_4/wiki/15.05.23-study-%ED%9B%84%EA%B8%B0)  
