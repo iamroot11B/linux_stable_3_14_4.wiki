@@ -41,7 +41,6 @@ linux kernel 3.14.4 version 분석중
 [코드분석용 vim plugin 설치](http://www.iamroot.org/xe/Lecture/173195)   
 [vim plugin git](https://github.com/ygpark/vimconfig.git)  
 [Exynos 5420 QEMU](http://insanum.com/blog/arm-kvm-fast-model.html)   
-[11차a조](https://e4deen.wordpress.com/category/linux-kernel-study/)
 
 ###책   
 [Linux Device Driver 책](https://lwn.net/Kernel/LDD3/)
