@@ -44,3 +44,6 @@ linux kernel 3.14.4 version 분석중
 
 ###책   
 [Linux Device Driver 책](https://lwn.net/Kernel/LDD3/)
+
+###스터디 참조
+[조만석 씨 (iamroot OB) GitHub](https://github.com/hephaex/kernel_review)
