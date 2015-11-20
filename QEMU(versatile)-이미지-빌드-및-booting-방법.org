@@ -1,0 +1,48 @@
+* QEMU (versatile)
+커널에 debug 메세지 넣고 확인을 위한 Kernel build -> QEMU booting 방법.(versatile 아키텍처)
+- 참조 1: http://norus.tistory.com/38
+- 참조 2: https://balau82.wordpress.com/2010/03/22/compiling-linux-kernel-for-qemu-arm-emulator/
+- 참조 3: http://kyuhyuk.kr/355
+
+** 1. Make kernel image
+#+BEGIN_SRC shell
+cd ./linux_stable_3_14_4
+make ARCH=arm versatile_defconfig
+make ARCH=arm menuconfig 
+    => Kernel features -> Use the ARM EABI to compile the kernel 체크
+make -j8 ARCH=arm CROSS_COMPILE=arm-linux-gnueabi- all
+#+END_SRC
+*** 2-1. Without root file system
+#+BEGIN_SRC c
+/* test.c */
+#include <stdio.h>
+void main()
+{
+    printf("\nMy qemu init\n");
+    while(1);
+}
+#+END_SRC
+
+#+BEGIN_SRC shell
+arm-linux-gnueabi-gcc -static test.c -o test
+echo test | cpio -o --format=newc > rootfs
+qemu-system-arm -M versatilepb -m 128M -kernel arch/arm/boot/zImage -initrd rootfs -serial stdio -append "root=/dev/ram rdinit=test console=ttyAMA0"
+#+END_SRC
+*** 2-2. With root file system (busybox)
+#+BEGIN_SRC shell
+wget http://www.busybox.net/downloads/busybox-1.24.1.tar.bz2
+tar -xzjf busybox-1.24.1.tar.bz2
+cd busybox-1.24.1.tar.bz2
+make defconfig
+make menuconfig 
+    => Build Options -> Build BusyBox as a static binary (no shared libs) 에 체크
+    => Cross Compiler prefix 에 arm-linux-gnueabi- 입력
+make
+make install
+cd _install
+find . | cpio -o --format=newc > ../rootfs.img
+gzip -c rootfs.img > rootfs.img.gz
+cp rootfs.img.gz ..
+cd ..
+qemu-system-arm -M versatilepb -m 128M -kernel arch/arm/boot/zImage -initrd rootfs.img.gz -serial stdio -append "root=/dev/ram rdinit=/bin/sh console=ttyAMA0"
+
