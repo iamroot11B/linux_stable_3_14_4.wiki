@@ -45,4 +45,4 @@ gzip -c rootfs.img > rootfs.img.gz
 cp rootfs.img.gz ..
 cd ..
 qemu-system-arm -M versatilepb -m 128M -kernel arch/arm/boot/zImage -initrd rootfs.img.gz -serial stdio -append "root=/dev/ram rdinit=/bin/sh console=ttyAMA0"
-
+#END_SRC
