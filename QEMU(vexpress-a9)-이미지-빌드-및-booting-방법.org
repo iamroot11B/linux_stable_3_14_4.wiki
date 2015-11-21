@@ -7,9 +7,10 @@
 ** 1. Make kernel image
 #+BEGIN_SRC shell
 cd ./linux_stable_3_14_4
-make ARCH=arm versatile_defconfig
-make ARCH=arm menuconfig 
-    => Kernel features -> Use the ARM EABI to compile the kernel 체크
+make ARCH=arm vexpress_defconfig
+make ARCH=arm menuconfig (아래 체크)
+    => Kernel features -> big.LITTLE support 
+                       -> big.LITTL switcher support
 make -j8 ARCH=arm CROSS_COMPILE=arm-linux-gnueabi- all
 #+END_SRC
 *** 2-1. Without root file system
@@ -26,7 +27,7 @@ void main()
 #+BEGIN_SRC shell
 arm-linux-gnueabi-gcc -static test.c -o test
 echo test | cpio -o --format=newc > rootfs
-qemu-system-arm -M versatilepb -m 128M -kernel arch/arm/boot/zImage -initrd rootfs -serial stdio -append "root=/dev/ram rdinit=test console=ttyAMA0"
+qemu-system-arm -M vexpress-a9 -cpu cortex-a9 -m 128M -kernel arch/arm/boot/zImage -initrd rootfs -serial stdio -append "root=/dev/ram rdinit=test console=ttyAMA0"
 #+END_SRC
 *** 2-2. With root file system (busybox)
 #+BEGIN_SRC shell
@@ -44,5 +45,5 @@ find . | cpio -o --format=newc > ../rootfs.img
 gzip -c rootfs.img > rootfs.img.gz
 cp rootfs.img.gz ..
 cd ..
-qemu-system-arm -M versatilepb -m 128M -kernel arch/arm/boot/zImage -initrd rootfs.img.gz -serial stdio -append "root=/dev/ram rdinit=/bin/sh console=ttyAMA0"
+qemu-system-arm -M vexpress-a9 -cpu cortex-a9 -m 128M -kernel arch/arm/boot/zImage -initrd rootfs.img.gz -serial stdio -append "root=/dev/ram rdinit=/bin/sh console=ttyAMA0"
 #+END_SRC
