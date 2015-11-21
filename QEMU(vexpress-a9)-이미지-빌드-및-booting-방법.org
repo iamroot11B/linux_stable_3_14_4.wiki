@@ -1,4 +1,4 @@
-* QEMU (versatile)
+* QEMU (vexpress)
 커널에 debug 메세지 넣고 확인을 위한 Kernel build -> QEMU booting 방법.(versatile 아키텍처)
 - 참조 1: http://norus.tistory.com/38
 - 참조 2: https://balau82.wordpress.com/2010/03/22/compiling-linux-kernel-for-qemu-arm-emulator/
