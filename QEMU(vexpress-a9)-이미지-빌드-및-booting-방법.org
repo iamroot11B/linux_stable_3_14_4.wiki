@@ -45,5 +45,8 @@ find . | cpio -o --format=newc > ../rootfs.img
 gzip -c rootfs.img > rootfs.img.gz
 cp rootfs.img.gz ..
 cd ..
-qemu-system-arm -M vexpress-a9 -cpu cortex-a9 -m 128M -kernel arch/arm/boot/zImage -initrd rootfs.img.gz -serial stdio -append "root=/dev/ram rdinit=/bin/sh console=ttyAMA0"
+qemu-system-arm -M vexpress-a9 -cpu cortex-a9 -m 128M -kernel arch/arm/boot/zImage -initrd rootfs.img.gz -nographic -append "root=/dev/ram rdinit=/bin/sh console=ttyAMA0"
 #+END_SRC
+
+** 3.QEMU 끝내는 방법
+Ctrl - A C 를 누르면 (qemu) 메뉴가 나오며, 이때 quit 실행
