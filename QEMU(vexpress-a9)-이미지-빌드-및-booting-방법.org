@@ -49,4 +49,4 @@ qemu-system-arm -M vexpress-a9 -cpu cortex-a9 -m 128M -kernel arch/arm/boot/zIma
 #+END_SRC
 
 ** 3.QEMU 끝내는 방법
-Ctrl - A C 를 누르면 (qemu) 메뉴가 나오며, 이때 quit 실행
+Ctrl - A X (Ctrl+A 를 누른 후 X)
