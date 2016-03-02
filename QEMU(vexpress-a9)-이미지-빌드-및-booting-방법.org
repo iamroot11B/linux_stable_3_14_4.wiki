@@ -16,6 +16,12 @@ make ARCH=arm menuconfig (아래 체크)
 
 make -j8 ARCH=arm CROSS_COMPILE=arm-linux-gnueabi- all
 #+END_SRC
+** 2. QEMU 시작
+현재 busybox를 이용한 root file system image가 포함되어 있으며,
+이를 이용한 QEMU 실행 script 역시 포함되어 있음.
+
+kernel 빌드 후 *./vexpress_qemu.sh* 로 QEMU 실행가능.
+root file system 이미지 만드는 방법은 아래 2-1 혹은 2-2 참조.
 *** 2-1. Without root file system
 #+BEGIN_SRC c
 /* test.c */
