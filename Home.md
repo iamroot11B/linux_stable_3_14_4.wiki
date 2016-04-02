@@ -40,7 +40,6 @@ linux kernel 3.14.4 version 분석중
 
 [코드분석용 vim plugin 설치](http://www.iamroot.org/xe/Lecture/173195)   
 [vim plugin git](https://github.com/ygpark/vimconfig.git)  
-[Exynos 5420 QEMU](http://insanum.com/blog/arm-kvm-fast-model.html)   
 [Vexpress 이미지 빌드 및 QEMU 부팅](https://github.com/iamroot11B/linux_stable_3_14_4/wiki/QEMU(vexpress-a9)-%EC%9D%B4%EB%AF%B8%EC%A7%80-%EB%B9%8C%EB%93%9C-%EB%B0%8F-booting-%EB%B0%A9%EB%B2%95)
 
 ###책   
